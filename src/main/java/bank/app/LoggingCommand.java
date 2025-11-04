@@ -11,7 +11,7 @@ public class LoggingCommand<R> implements Command<R> {
 
     @Override
     public R execute() {
-        System.out.println("[RUN ] " + name());
+        System.out.println("[RUN] " + name());
         R r = delegate.execute();
         System.out.println("[DONE] " + name());
         return r;

@@ -42,7 +42,10 @@ public class BankAccountFacade {
         return repo.save(new BankAccount(acc.getId(), acc.getName(), newBal));
     }
 
-    public List<BankAccount> list() { return repo.findAll(); }
-    public void delete(long id) { repo.deleteById(id); }
 
+    public List<BankAccount> list() { return repo.findAll(); }
+    public boolean exists(long id) { return repo.findById(id).isPresent(); }
+    public void delete(long id) {
+        repo.deleteById(id);
+    }
 }

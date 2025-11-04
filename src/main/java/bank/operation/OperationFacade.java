@@ -58,7 +58,6 @@ public class OperationFacade {
         }
         ops.deleteById(opId);
     }
-
     public List<Operation> list() { return ops.findAll(); }
     public List<Operation> listByAccount(long accountId) { return ops.findAllByAccount(accountId); }
     public List<Operation> listByCategory(long categoryId) { return ops.findAllByCategory(categoryId); }

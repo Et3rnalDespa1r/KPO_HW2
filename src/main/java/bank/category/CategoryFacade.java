@@ -1,6 +1,5 @@
 package bank.category;
 
-
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -10,7 +9,8 @@ public class CategoryFacade {
     private final CategoryFactory factory;
 
     public CategoryFacade(CategoryRepository repo, CategoryFactory factory) {
-        this.repo = repo; this.factory = factory;
+        this.repo = repo;
+        this.factory = factory;
     }
 
     public Category create(CategoryType type, String name) {
@@ -24,4 +24,8 @@ public class CategoryFacade {
 
     public List<Category> list() { return repo.findAll(); }
     public void delete(long id) { repo.deleteById(id); }
+
+    public Category get(long id) {
+        return repo.findById(id).orElseThrow(() -> new IllegalArgumentException("not found: " + id));
+    }
 }

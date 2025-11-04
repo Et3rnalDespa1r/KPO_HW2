@@ -1,3 +1,5 @@
 package bank;
 
-public interface IdGenerator { long nextId(); }
+public interface IdGenerator {
+    long nextId();
+}
